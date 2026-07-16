@@ -1,729 +1,558 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gottimukula Hasini | Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg: #0a0e14;
-    --surface: #10151f;
-    --surface-2: #151b28;
-    --border: #212938;
-    --text: #e6ebf5;
-    --muted: #8b95ab;
-    --blue: #4c8dff;
-    --blue-soft: #38bdf8;
-    --blue-dim: rgba(76,141,255,0.12);
-    --mono: 'JetBrains Mono', monospace;
-    --display: 'Space Grotesk', sans-serif;
-    --body: 'Inter', sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--body);
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none;}
-  ul{list-style:none;}
-  img{max-width:100%;display:block;}
-  ::selection{background:var(--blue);color:#04070d;}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gottimukula Hasini | Portfolio</title>
+    
+    <!-- Google Fonts: JetBrains Mono (Headings) & Work Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-  .container{
-    max-width:1100px;
-    margin:0 auto;
-    padding:0 24px;
-  }
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        indigo: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                            950: '#1e1b4b',
+                        }
+                    },
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['"Work Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
-  /* ---------- Nav ---------- */
-  header{
-    position:fixed;
-    top:0;left:0;right:0;
-    z-index:100;
-    background:rgba(10,14,20,0.75);
-    backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--border);
-  }
-  nav{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:16px 24px;
-    max-width:1100px;
-    margin:0 auto;
-  }
-  .logo{
-    font-family:var(--mono);
-    font-size:15px;
-    color:var(--blue-soft);
-    letter-spacing:0.5px;
-  }
-  .logo span{color:var(--muted);}
-  .nav-links{
-    display:flex;
-    gap:32px;
-    font-size:14px;
-    font-weight:500;
-  }
-  .nav-links a{
-    color:var(--muted);
-    position:relative;
-    padding:4px 0;
-    transition:color .25s;
-  }
-  .nav-links a:hover{color:var(--text);}
-  .nav-links a::after{
-    content:'';
-    position:absolute;
-    left:0;bottom:-2px;
-    width:0;height:1px;
-    background:var(--blue);
-    transition:width .25s;
-  }
-  .nav-links a:hover::after{width:100%;}
-  .nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;}
+    <!-- Favicon: SVG Initials (GH) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%237c3aed'/%3E%3Ctext x='50%25' y='55%25' font-family='JetBrains Mono, monospace' font-weight='800' font-size='42' fill='%23ffffff' dominant-baseline='middle' text-anchor='middle'%3EGH%3C/text%3E%3C/svg%3E">
 
-  /* ---------- Hero ---------- */
-  .hero{
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    padding:120px 0 60px;
-    position:relative;
-  }
-  .hero::before{
-    content:'';
-    position:absolute;
-    top:-10%;right:-10%;
-    width:500px;height:500px;
-    background:radial-gradient(circle, rgba(76,141,255,0.10) 0%, transparent 70%);
-    pointer-events:none;
-  }
-  .hero-grid{
-    display:grid;
-    grid-template-columns:1.1fr 0.9fr;
-    gap:56px;
-    align-items:center;
-  }
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--blue-soft);
-    margin-bottom:18px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .eyebrow::before{
-    content:'';
-    width:8px;height:8px;
-    background:var(--blue-soft);
-    border-radius:50%;
-    box-shadow:0 0 8px var(--blue-soft);
-    animation:pulse 2s infinite;
-  }
-  @keyframes pulse{
-    0%,100%{opacity:1;}
-    50%{opacity:0.4;}
-  }
-  h1.name{
-    font-family:var(--display);
-    font-size:clamp(2.4rem, 5vw, 3.6rem);
-    font-weight:700;
-    line-height:1.1;
-    margin-bottom:14px;
-    letter-spacing:-0.5px;
-  }
-  .title{
-    font-size:clamp(1rem, 2vw, 1.15rem);
-    color:var(--muted);
-    font-weight:500;
-    margin-bottom:22px;
-  }
-  .tagline{
-    font-size:1.02rem;
-    color:#b7bfd1;
-    max-width:480px;
-    margin-bottom:34px;
-  }
-  .hero-btns{
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
-  }
-  .btn{
-    font-family:var(--body);
-    font-weight:600;
-    font-size:14px;
-    padding:13px 26px;
-    border-radius:8px;
-    cursor:pointer;
-    transition:all .25s;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-  }
-  .btn-primary{
-    background:var(--blue);
-    color:#04070d;
-    border:1px solid var(--blue);
-  }
-  .btn-primary:hover{
-    background:var(--blue-soft);
-    box-shadow:0 0 24px rgba(76,141,255,0.4);
-    transform:translateY(-2px);
-  }
-  .btn-outline{
-    background:transparent;
-    color:var(--text);
-    border:1px solid var(--border);
-  }
-  .btn-outline:hover{
-    border-color:var(--blue);
-    color:var(--blue-soft);
-    transform:translateY(-2px);
-  }
-
-  /* code editor signature element */
-  .code-card{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:12px;
-    overflow:hidden;
-    box-shadow:0 20px 60px rgba(0,0,0,0.4);
-  }
-  .code-bar{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    padding:12px 16px;
-    background:var(--surface-2);
-    border-bottom:1px solid var(--border);
-  }
-  .dot{width:10px;height:10px;border-radius:50%;}
-  .dot.red{background:#ff5f56;}
-  .dot.yellow{background:#ffbd2e;}
-  .dot.green{background:#27c93f;}
-  .code-file{
-    margin-left:12px;
-    font-family:var(--mono);
-    font-size:12px;
-    color:var(--muted);
-  }
-  .code-body{
-    padding:22px 20px;
-    font-family:var(--mono);
-    font-size:13.5px;
-    line-height:1.85;
-  }
-  .code-body .ln{color:#4a5468; user-select:none; display:inline-block; width:22px;}
-  .code-kw{color:#c792ea;}
-  .code-cls{color:var(--blue-soft);}
-  .code-str{color:#a5d6a7;}
-  .code-fn{color:var(--blue);}
-  .code-com{color:#5c6577;}
-  .code-plain{color:var(--text);}
-  .cursor-blink{
-    display:inline-block;
-    width:7px;height:15px;
-    background:var(--blue-soft);
-    animation:blink 1s step-end infinite;
-    vertical-align:middle;
-    margin-left:2px;
-  }
-  @keyframes blink{50%{opacity:0;}}
-
-  /* ---------- Sections ---------- */
-  section{
-    padding:100px 0;
-    border-top:1px solid var(--border);
-  }
-  .section-head{
-    margin-bottom:48px;
-  }
-  .section-num{
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--blue-soft);
-    margin-bottom:10px;
-    display:block;
-  }
-  .section-title{
-    font-family:var(--display);
-    font-size:clamp(1.7rem, 3vw, 2.3rem);
-    font-weight:700;
-  }
-  .fade-in{
-    opacity:0;
-    transform:translateY(24px);
-    transition:opacity .7s ease, transform .7s ease;
-  }
-  .fade-in.visible{
-    opacity:1;
-    transform:translateY(0);
-  }
-
-  /* About */
-  .about-text{
-    font-size:1.05rem;
-    color:#c3cadb;
-    max-width:720px;
-  }
-
-  /* Skills */
-  .skills-grid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:24px;
-  }
-  .skill-block{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:26px;
-    transition:border-color .25s, transform .25s;
-  }
-  .skill-block:hover{
-    border-color:rgba(76,141,255,0.4);
-    transform:translateY(-4px);
-  }
-  .skill-block h3{
-    font-family:var(--display);
-    font-size:1rem;
-    color:var(--blue-soft);
-    margin-bottom:16px;
-    letter-spacing:0.3px;
-  }
-  .tag-list{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-  .tag{
-    font-family:var(--mono);
-    font-size:12.5px;
-    background:var(--blue-dim);
-    color:#bcd4ff;
-    border:1px solid rgba(76,141,255,0.25);
-    padding:6px 12px;
-    border-radius:6px;
-  }
-
-  /* Projects */
-  .projects-grid{
-    display:grid;
-    grid-template-columns:repeat(2, 1fr);
-    gap:24px;
-  }
-  .project-card{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:32px;
-    position:relative;
-    transition:transform .3s, border-color .3s, box-shadow .3s;
-  }
-  .project-card:hover{
-    transform:translateY(-6px);
-    border-color:rgba(76,141,255,0.4);
-    box-shadow:0 20px 40px rgba(0,0,0,0.35);
-  }
-  .project-index{
-    font-family:var(--mono);
-    font-size:12px;
-    color:var(--muted);
-    margin-bottom:14px;
-  }
-  .project-card h3{
-    font-family:var(--display);
-    font-size:1.25rem;
-    margin-bottom:12px;
-    line-height:1.3;
-  }
-  .project-card p{
-    color:var(--muted);
-    font-size:0.95rem;
-    margin-bottom:22px;
-  }
-  .project-links{
-    display:flex;
-    gap:14px;
-  }
-  .project-links a{
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--blue-soft);
-    border-bottom:1px solid transparent;
-    transition:border-color .25s;
-  }
-  .project-links a:hover{
-    border-color:var(--blue-soft);
-  }
-
-  /* Education */
-  .edu-card{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-left:3px solid var(--blue);
-    border-radius:10px;
-    padding:28px 32px;
-    max-width:640px;
-  }
-  .edu-card h3{
-    font-family:var(--display);
-    font-size:1.15rem;
-    margin-bottom:6px;
-  }
-  .edu-card .school{
-    color:var(--blue-soft);
-    font-size:0.95rem;
-    margin-bottom:6px;
-  }
-  .edu-card .year{
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--muted);
-  }
-
-  /* Certifications & Achievements */
-  .two-col{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:24px;
-  }
-  .list-card{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:30px;
-  }
-  .list-card h3{
-    font-family:var(--display);
-    font-size:1.05rem;
-    color:var(--blue-soft);
-    margin-bottom:18px;
-  }
-  .list-card ul li{
-    display:flex;
-    align-items:flex-start;
-    gap:10px;
-    font-size:0.95rem;
-    color:#c3cadb;
-    padding:9px 0;
-    border-bottom:1px solid var(--border);
-  }
-  .list-card ul li:last-child{border-bottom:none;}
-  .list-card ul li::before{
-    content:'▹';
-    color:var(--blue);
-    flex-shrink:0;
-  }
-
-  /* Contact */
-  .contact-wrap{
-    text-align:center;
-    max-width:560px;
-    margin:0 auto;
-  }
-  .contact-wrap p{
-    color:var(--muted);
-    margin-bottom:36px;
-    font-size:1.02rem;
-  }
-  .contact-icons{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-  }
-  .icon-btn{
-    width:52px;height:52px;
-    display:flex;align-items:center;justify-content:center;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:50%;
-    transition:all .25s;
-  }
-  .icon-btn:hover{
-    border-color:var(--blue);
-    background:var(--blue-dim);
-    transform:translateY(-4px);
-  }
-  .icon-btn svg{width:20px;height:20px;stroke:var(--text);}
-  .icon-btn:hover svg{stroke:var(--blue-soft);}
-
-  /* Footer */
-  footer{
-    padding:32px 0;
-    text-align:center;
-    border-top:1px solid var(--border);
-  }
-  footer p{
-    font-family:var(--mono);
-    font-size:12.5px;
-    color:var(--muted);
-  }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width:860px){
-    .hero-grid{grid-template-columns:1fr; gap:40px;}
-    .skills-grid{grid-template-columns:1fr 1fr;}
-    .projects-grid{grid-template-columns:1fr;}
-    .two-col{grid-template-columns:1fr;}
-  }
-  @media (max-width:640px){
-    .nav-links{
-      position:fixed;
-      top:60px;left:0;right:0;
-      background:var(--bg);
-      border-bottom:1px solid var(--border);
-      flex-direction:column;
-      gap:0;
-      padding:8px 24px 20px;
-      display:none;
-    }
-    .nav-links.open{display:flex;}
-    .nav-links a{padding:12px 0; width:100%;}
-    .nav-toggle{display:block;}
-    .skills-grid{grid-template-columns:1fr;}
-    .hero{padding-top:100px;}
-    section{padding:70px 0;}
-  }
-</style>
+    <style>
+        /* Custom scrollbar style */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7c3aed;
+        }
+        
+        .active-nav-dot {
+            width: 2.5rem !important;
+            background-color: #8b5cf6 !important;
+        }
+        
+        .active-nav-text {
+            color: #ffffff !important;
+            font-weight: 600;
+            transform: translateX(8px);
+        }
+    </style>
 </head>
-<body>
+<body class="bg-gray-950 text-gray-200 font-sans antialiased selection:bg-indigo-500 selection:text-white">
 
-<header>
-  <nav>
-    <div class="logo">hasini<span>.dev</span></div>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#certifications">Certifications</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
-  </nav>
-</header>
+    <!-- Two-panel layout: Left is static on desktop, right scrolls -->
+    <div class="min-h-screen flex flex-col md:flex-row relative">
 
-<!-- HERO -->
-<section class="hero" style="border-top:none; padding-top:120px;">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">AVAILABLE FOR OPPORTUNITIES</div>
-      <h1 class="name">Gottimukula Hasini</h1>
-      <p class="title">Computer Science Engineering Student · AI &amp; ML Enthusiast · Java Developer</p>
-      <p class="tagline">Passionate about building intelligent software solutions using Java, Python, and Machine Learning.</p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="#contact" class="btn btn-outline">Contact Me</a>
-      </div>
-    </div>
-    <div class="code-card">
-      <div class="code-bar">
-        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-        <span class="code-file">Hasini.java</span>
-      </div>
-      <div class="code-body">
-<span class="ln">1</span><span class="code-kw">public class</span> <span class="code-cls">Hasini</span> <span class="code-kw">extends</span> <span class="code-cls">Developer</span> {<br>
-<span class="ln">2</span>&nbsp;&nbsp;<span class="code-kw">private</span> String[] stack = {<br>
-<span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">"Java"</span>, <span class="code-str">"Python"</span>, <span class="code-str">"ML"</span>, <span class="code-str">"DL"</span><br>
-<span class="ln">4</span>&nbsp;&nbsp;};<br>
-<span class="ln">5</span><br>
-<span class="ln">6</span>&nbsp;&nbsp;<span class="code-kw">public void</span> <span class="code-fn">build</span>() {<br>
-<span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-com">// solving real-world problems</span><br>
-<span class="ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-plain">System.out.println(<span class="code-str">"Let's build."</span>);</span><br>
-<span class="ln">9</span>&nbsp;&nbsp;}<br>
-<span class="ln">10</span>}<span class="cursor-blink"></span>
-      </div>
-    </div>
-  </div>
-</section>
+        <aside class="w-full md:w-[38%] lg:w-[32%] bg-gray-900 border-b md:border-b-0 md:border-r border-gray-800 md:h-screen md:sticky md:top-0 flex flex-col justify-between p-8 md:p-12 lg:p-16 z-10">
+            <div>
+                <!-- Initials Logo / Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-950 border border-indigo-800/60 text-indigo-400 font-mono text-xs mb-8">
+                    <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                    <span>CSE STUDENT & DEVELOPER</span>
+                </div>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <div class="section-head fade-in">
-      <span class="section-num">01 · About</span>
-      <h2 class="section-title">About Me</h2>
-    </div>
-    <p class="about-text fade-in">
-      I am a Computer Science Engineering student passionate about AI/ML, Java, and software development.
-      I enjoy solving real-world problems, building innovative projects, and continuously learning new technologies.
-    </p>
-  </div>
-</section>
+                <!-- Bio Intro -->
+                <h1 class="text-3xl lg:text-4xl font-extrabold font-mono text-white tracking-tight mb-3">
+                    Gottimukula Hasini
+                </h1>
+                
+                <!-- Typing Tagline Component -->
+                <p class="text-indigo-400 font-mono font-medium text-sm min-h-[20px] mb-6 flex items-center">
+                    <span>&gt;&nbsp;</span>
+                    <span id="typing-text"></span><span class="animate-ping">_</span>
+                </p>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="container">
-    <div class="section-head fade-in">
-      <span class="section-num">02 · Skills</span>
-      <h2 class="section-title">Skills</h2>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-block fade-in">
-        <h3>Programming</h3>
-        <div class="tag-list">
-          <span class="tag">Java</span>
-          <span class="tag">Python</span>
-          <span class="tag">C</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
-          <span class="tag">SQL</span>
-        </div>
-      </div>
-      <div class="skill-block fade-in">
-        <h3>Core Subjects</h3>
-        <div class="tag-list">
-          <span class="tag">Data Structures &amp; Algorithms</span>
-          <span class="tag">OOP</span>
-          <span class="tag">DBMS</span>
-          <span class="tag">Operating Systems</span>
-          <span class="tag">Machine Learning</span>
-          <span class="tag">Deep Learning</span>
-        </div>
-      </div>
-      <div class="skill-block fade-in">
-        <h3>Tools</h3>
-        <div class="tag-list">
-          <span class="tag">VS Code</span>
-          <span class="tag">Eclipse</span>
-          <span class="tag">Jupyter Notebook</span>
-          <span class="tag">Git</span>
-          <span class="tag">GitHub</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+                <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                    A motivated Computer Science and Engineering student at Geethanjali College, specializing in AI/ML, Data Structures, and robust system designs.
+                </p>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-    <div class="section-head fade-in">
-      <span class="section-num">03 · Projects</span>
-      <h2 class="section-title">Projects</h2>
-    </div>
-    <div class="projects-grid">
-      <div class="project-card fade-in">
-        <div class="project-index">Project 01</div>
-        <h3>AI-Based Smart Attendance Management System Using Face Recognition</h3>
-        <p>An automated attendance system that uses facial recognition to identify students and mark attendance in real time, reducing manual effort and proxy attendance.</p>
-        <div class="project-links">
-          <a href="#" target="_blank">GitHub →</a>
-          <a href="#" target="_blank">Live Demo →</a>
-        </div>
-      </div>
-      <div class="project-card fade-in">
-        <div class="project-index">Project 02</div>
-        <h3>AI Resume Screening System</h3>
-        <p>An intelligent system that parses and evaluates resumes against job requirements using NLP and machine learning to streamline candidate shortlisting.</p>
-        <div class="project-links">
-          <a href="#" target="_blank">GitHub →</a>
-          <a href="#" target="_blank">Live Demo →</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+                <!-- Navigation Indicator (Scroll Tracking) -->
+                <nav class="hidden md:flex flex-col gap-4 font-mono text-xs tracking-wider uppercase text-gray-500">
+                    <a href="#about" class="group flex items-center gap-3 py-1 transition-all duration-300">
+                        <span class="nav-dot w-5 h-[2px] bg-gray-700 transition-all duration-300 group-hover:bg-indigo-400 group-hover:w-8"></span>
+                        <span class="nav-text transition-all duration-300 group-hover:text-white">01. About Me</span>
+                    </a>
+                    <a href="#experience" class="group flex items-center gap-3 py-1 transition-all duration-300">
+                        <span class="nav-dot w-5 h-[2px] bg-gray-700 transition-all duration-300 group-hover:bg-indigo-400 group-hover:w-8"></span>
+                        <span class="nav-text transition-all duration-300 group-hover:text-white">02. Experience</span>
+                    </a>
+                    <a href="#projects" class="group flex items-center gap-3 py-1 transition-all duration-300">
+                        <span class="nav-dot w-5 h-[2px] bg-gray-700 transition-all duration-300 group-hover:bg-indigo-400 group-hover:w-8"></span>
+                        <span class="nav-text transition-all duration-300 group-hover:text-white">03. Projects</span>
+                    </a>
+                    <a href="#skills" class="group flex items-center gap-3 py-1 transition-all duration-300">
+                        <span class="nav-dot w-5 h-[2px] bg-gray-700 transition-all duration-300 group-hover:bg-indigo-400 group-hover:w-8"></span>
+                        <span class="nav-text transition-all duration-300 group-hover:text-white">04. Skills Matrix</span>
+                    </a>
+                    <a href="#education" class="group flex items-center gap-3 py-1 transition-all duration-300">
+                        <span class="nav-dot w-5 h-[2px] bg-gray-700 transition-all duration-300 group-hover:bg-indigo-400 group-hover:w-8"></span>
+                        <span class="nav-text transition-all duration-300 group-hover:text-white">05. Education</span>
+                    </a>
+                    <a href="#contact" class="group flex items-center gap-3 py-1 transition-all duration-300">
+                        <span class="nav-dot w-5 h-[2px] bg-gray-700 transition-all duration-300 group-hover:bg-indigo-400 group-hover:w-8"></span>
+                        <span class="nav-text transition-all duration-300 group-hover:text-white">06. Contact</span>
+                    </a>
+                </nav>
+            </div>
 
-<!-- EDUCATION -->
-<section id="education">
-  <div class="container">
-    <div class="section-head fade-in">
-      <span class="section-num">04 · Education</span>
-      <h2 class="section-title">Education</h2>
-    </div>
-    <div class="edu-card fade-in">
-      <h3>B.Tech in Computer Science and Engineering</h3>
-      <div class="school">Geethanjali College of Engineering and Technology</div>
-      <div class="year">Expected Graduation: 2027</div>
-    </div>
-  </div>
-</section>
+            <div class="mt-8 md:mt-0 pt-6 border-t border-gray-800">
+                <div class="flex flex-col gap-3 text-sm text-gray-400">
+                    <a href="mailto:23r11a67b4@gcet.edu.in" class="flex items-center gap-3 hover:text-white transition-colors duration-200">
+                        <i data-lucide="mail" class="w-4 h-4 text-indigo-500"></i>
+                        <span class="font-mono text-xs">23r11a67b4@gcet.edu.in</span>
+                    </a>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="phone" class="w-4 h-4 text-indigo-500"></i>
+                        <span class="font-mono text-xs">8978767641</span>
+                    </div>
+                </div>
 
-<!-- CERTIFICATIONS & ACHIEVEMENTS -->
-<section id="certifications">
-  <div class="container">
-    <div class="section-head fade-in">
-      <span class="section-num">05 · Credentials</span>
-      <h2 class="section-title">Certifications &amp; Achievements</h2>
+                <div class="flex gap-4 mt-6">
+                    <a href="https://www.linkedin.com/in/hasini-gottimukula-04a91a316" target="_blank" rel="noopener noreferrer" class="p-2 bg-gray-800 hover:bg-indigo-600 rounded-lg text-gray-300 hover:text-white transition-all duration-200" title="LinkedIn Profile">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#projects" class="p-2 bg-gray-800 hover:bg-indigo-600 rounded-lg text-gray-300 hover:text-white transition-all duration-200" title="Coding Accomplishments">
+                        <i data-lucide="code-2" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="w-full md:w-[62%] lg:w-[68%] px-6 md:px-12 lg:px-20 py-12 md:py-16 lg:py-24 space-y-24 md:space-y-32">
+
+            <section id="about" class="space-y-6 scroll-mt-24">
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-indigo-500">[01]</span>
+                    <h2 class="text-xl font-bold font-mono uppercase tracking-widest text-white">About Me</h2>
+                    <div class="h-[1px] bg-gray-800 flex-grow"></div>
+                </div>
+                
+                <div class="space-y-4 text-gray-400 leading-relaxed text-base">
+                    <p>
+                        I am currently pursuing a <strong class="text-white">Bachelor of Technology in Computer Science and Engineering</strong> at Geethanjali College of Engineering and Technology (Expected May 2027). My technical journey thrives at the intersection of logical design and machine intelligence.
+                    </p>
+                    <p>
+                        With a deep foundation in <strong class="text-white">Data Structures, Algorithms</strong>, and <strong class="text-white">Object-Oriented Design</strong>, I enjoy developing solutions that address practical, real-world concerns—ranging from secure automatic attendance systems to machine-learning classification architectures.
+                    </p>
+                    <p>
+                        I am highly eager to secure an internship role where I can utilize my analytical skills, expand my technical boundaries, and collaborate inside development pipelines.
+                    </p>
+                </div>
+
+                <!-- Custom Stats / Highlights Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                    <div class="bg-gray-900 border border-gray-800/60 p-4 rounded-xl flex items-start gap-3">
+                        <div class="p-2 bg-indigo-950 text-indigo-400 rounded-lg">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase font-mono tracking-wider">Achievements</p>
+                            <p class="text-sm font-semibold text-white mt-1">Smart India Hackathon Finalist '24</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-900 border border-gray-800/60 p-4 rounded-xl flex items-start gap-3">
+                        <div class="p-2 bg-indigo-950 text-indigo-400 rounded-lg">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase font-mono tracking-wider">Core Strength</p>
+                            <p class="text-sm font-semibold text-white mt-1">4x Oracle Certified Architectures</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience" class="space-y-6 scroll-mt-24">
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-indigo-500">[02]</span>
+                    <h2 class="text-xl font-bold font-mono uppercase tracking-widest text-white">Experience</h2>
+                    <div class="h-[1px] bg-gray-800 flex-grow"></div>
+                </div>
+
+                <div class="relative pl-6 border-l-2 border-indigo-500/20 space-y-8">
+                    <!-- Timeline Node -->
+                    <div class="relative">
+                        <!-- Bullet indicator -->
+                        <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 border-4 border-gray-950"></span>
+                        
+                        <div class="bg-gray-900/60 border border-gray-800/80 rounded-xl p-6 hover:border-indigo-500/40 transition-all duration-300">
+                            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">AIML Intern</h3>
+                                    <p class="text-sm text-indigo-400 font-mono">Cantilever</p>
+                                </div>
+                                <span class="px-3 py-1 bg-gray-800 border border-gray-700 rounded-full font-mono text-xs text-gray-400">
+                                    May - June (06/05 - 07/06)
+                                </span>
+                            </div>
+                            
+                            <ul class="space-y-2 text-sm text-gray-400 list-disc pl-4 marker:text-indigo-500">
+                                <li>Mastered core Python programming paradigms combined with advanced training sequences.</li>
+                                <li>Trained and validated key AI/ML models with focus on performance optimization and data preparation.</li>
+                                <li>Initiated the core system logic and modeling pipelines for the <strong class="text-gray-200">AI Resume and Candidate Matching project</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="space-y-6 scroll-mt-24">
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-indigo-500">[03]</span>
+                    <h2 class="text-xl font-bold font-mono uppercase tracking-widest text-white">Projects</h2>
+                    <div class="h-[1px] bg-gray-800 flex-grow"></div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- Project Card 1 -->
+                    <div class="group bg-gray-900 border border-gray-800 hover:border-indigo-500/30 rounded-xl p-6 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="p-2.5 bg-gray-800 rounded-lg text-indigo-400 group-hover:bg-indigo-950 group-hover:text-indigo-300 transition-colors duration-300">
+                                    <i data-lucide="scan-face" class="w-6 h-6"></i>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="text-xs font-mono text-gray-500">Academic Project</span>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200 mb-2">
+                                AI Smart Attendance Management System
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                                Real-time facial recognition framework using OpenCV and dlib to systematically automate classroom attendances, bypassing traditional manual registration bottlenecks. Integrated secure hashing protocols and auto-generated data analytics.
+                            </p>
+                        </div>
+
+                        <div>
+                            <!-- Tech tags -->
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-0.5 bg-gray-800 text-gray-300 rounded text-xs font-mono">Python</span>
+                                <span class="px-2.5 py-0.5 bg-gray-800 text-gray-300 rounded text-xs font-mono">OpenCV</span>
+                                <span class="px-2.5 py-0.5 bg-gray-800 text-gray-300 rounded text-xs font-mono">PyQt5</span>
+                                <span class="px-2.5 py-0.5 bg-gray-800 text-gray-300 rounded text-xs font-mono font-bold text-indigo-400">SQLite</span>
+                            </div>
+                            
+                            <!-- Highlights list -->
+                            <div class="border-t border-gray-800/80 pt-3 space-y-1 text-xs text-gray-500">
+                                <p>• Admin protection secure via bcrypt hashing</p>
+                                <p>• Automated Excel & PDF reporting via openpyxl & ReportLab</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 -->
+                    <div class="group bg-gray-900 border border-gray-800 hover:border-indigo-500/30 rounded-xl p-6 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="p-2.5 bg-gray-800 rounded-lg text-indigo-400 group-hover:bg-indigo-950 group-hover:text-indigo-300 transition-colors duration-300">
+                                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="text-xs font-mono text-gray-500">NLP Project</span>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200 mb-2">
+                                AI Resume Screening System
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                                An intelligent natural language classification system configured to analyze incoming candidate formats, segment credentials, and dynamically cross-match fit scores against complex job specifications.
+                            </p>
+                        </div>
+
+                        <div class="mt-4">
+                            <!-- Tech tags -->
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-0.5 bg-gray-800 text-gray-300 rounded text-xs font-mono">Python</span>
+                                <span class="px-2.5 py-0.5 bg-gray-800 text-gray-300 rounded text-xs font-mono">NLP</span>
+                                <span class="px-2.5 py-0.5 bg-gray-800 text-gray-300 rounded text-xs font-mono">Scikit-Learn</span>
+                                <span class="px-2.5 py-0.5 bg-gray-800 text-gray-300 rounded text-xs font-mono">Feature Extraction</span>
+                            </div>
+                            
+                            <!-- Highlights list -->
+                            <div class="border-t border-gray-800/80 pt-3 space-y-1 text-xs text-gray-500">
+                                <p>• Automated talent classification & fit grading</p>
+                                <p>• Designed to reduce recruiter screening overhead using advanced text representation models</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills" class="space-y-6 scroll-mt-24">
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-indigo-500">[04]</span>
+                    <h2 class="text-xl font-bold font-mono uppercase tracking-widest text-white">Skills Matrix</h2>
+                    <div class="h-[1px] bg-gray-800 flex-grow"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Column 1: Dev Languages & Tech Stack -->
+                    <div class="space-y-4">
+                        <h3 class="font-mono text-sm text-white font-bold tracking-wider uppercase border-b border-gray-800 pb-2">Languages & Tools</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">Python</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">HTML / CSS</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">JavaScript</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">C / C++</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">Java</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">R Programming</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">SQL</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">VS Code</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors font-semibold text-indigo-400">Jupyter</span>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Computer Science Theories & AI -->
+                    <div class="space-y-4">
+                        <h3 class="font-mono text-sm text-white font-bold tracking-wider uppercase border-b border-gray-800 pb-2">Core CS Foundations</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">Data Structures</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">Object-Oriented Coding (OOPs)</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors font-bold text-indigo-400">Algorithms</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">Relational Database Systems</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">Machine Learning</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">Deep Learning</span>
+                            <span class="px-3 py-1.5 bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-lg text-sm text-gray-300 transition-colors">Operating Systems</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="education" class="space-y-6 scroll-mt-24">
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-indigo-500">[05]</span>
+                    <h2 class="text-xl font-bold font-mono uppercase tracking-widest text-white">Education & Credentials</h2>
+                    <div class="h-[1px] bg-gray-800 flex-grow"></div>
+                </div>
+
+                <div class="space-y-10">
+                    <!-- Academic Card 1 -->
+                    <div class="relative pl-6 border-l-2 border-indigo-600/30">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-600"></div>
+                        <div class="space-y-1">
+                            <span class="text-xs font-mono text-indigo-400 font-semibold uppercase">Degree Program (Expected May, 2027)</span>
+                            <h3 class="text-lg font-bold text-white">Geethanjali College of Engineering and Technology</h3>
+                            <p class="text-sm text-gray-400">Bachelor of Technology in Computer Science and Engineering</p>
+                        </div>
+                    </div>
+
+                    <!-- Academic Card 2 -->
+                    <div class="relative pl-6 border-l-2 border-gray-800">
+                        <div class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-gray-700"></div>
+                        <div class="space-y-1">
+                            <span class="text-xs font-mono text-gray-500 uppercase">Intermediate Education (2023)</span>
+                            <h3 class="text-base font-bold text-gray-200">Geethanjali Junior College</h3>
+                            <p class="text-sm text-gray-400">Board Of Intermediate Education</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications Sub-block -->
+                <div class="pt-8 space-y-4">
+                    <h3 class="font-mono text-sm text-white font-bold tracking-wider uppercase border-b border-gray-800 pb-2 flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-indigo-400"></i> Certifications
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3 bg-gray-900 border border-gray-800/80 rounded-xl hover:border-indigo-500/30 transition-all">
+                            <h4 class="text-sm font-semibold text-white">Hedera Certified</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">Hashgraph Developer</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 border border-gray-800/80 rounded-xl hover:border-indigo-500/30 transition-all">
+                            <h4 class="text-sm font-semibold text-white">Oracle Academy</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">Database Programming with SQL</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 border border-gray-800/80 rounded-xl hover:border-indigo-500/30 transition-all">
+                            <h4 class="text-sm font-semibold text-white">Oracle Academy</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">Java Fundamentals</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 border border-gray-800/80 rounded-xl hover:border-indigo-500/30 transition-all">
+                            <h4 class="text-sm font-semibold text-white">Oracle Academy</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">Database Design</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="space-y-6 scroll-mt-24">
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-indigo-500">[06]</span>
+                    <h2 class="text-xl font-bold font-mono uppercase tracking-widest text-white">Get In Touch</h2>
+                    <div class="h-[1px] bg-gray-800 flex-grow"></div>
+                </div>
+
+                <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 md:p-8 space-y-6">
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        I am currently looking for internship opportunities and would love to connect. Whether you have a question, want to discuss software development paradigms, or just want to say hi, feel free to reach out!
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Email Card -->
+                        <div class="p-4 bg-gray-950 border border-gray-800 rounded-lg flex items-center justify-between gap-3 group hover:border-indigo-500/40 transition-colors">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="p-2 bg-indigo-950 text-indigo-400 rounded-lg">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs text-gray-500 uppercase font-mono">Email Me</p>
+                                    <a href="mailto:23r11a67b4@gcet.edu.in" class="text-sm font-semibold text-white hover:text-indigo-400 transition-colors truncate block">
+                                        23r11a67b4@gcet.edu.in
+                                    </a>
+                                </div>
+                            </div>
+                            <button id="copy-email-btn" class="p-1.5 hover:bg-gray-800 rounded text-gray-400 hover:text-white transition-colors" title="Copy Email">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Phone Card -->
+                        <div class="p-4 bg-gray-950 border border-gray-800 rounded-lg flex items-center gap-3 group hover:border-indigo-500/40 transition-colors">
+                            <div class="p-2 bg-indigo-950 text-indigo-400 rounded-lg">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase font-mono">Call Me</p>
+                                <span class="text-sm font-semibold text-white">8978767641</span>
+                            </div>
+                        </div>
+
+                        <!-- LinkedIn Card -->
+                        <div class="p-4 bg-gray-950 border border-gray-800 rounded-lg flex items-center justify-between gap-3 col-span-1 md:col-span-2 group hover:border-indigo-500/40 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-indigo-950 text-indigo-400 rounded-lg">
+                                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase font-mono">Professional Network</p>
+                                    <span class="text-sm font-semibold text-white">Hasini Gottimukula</span>
+                                </div>
+                            </div>
+                            <a href="https://www.linkedin.com/in/hasini-gottimukula-04a91a316" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-1.5 bg-gray-800 hover:bg-indigo-600 rounded text-xs font-mono text-white transition-colors">
+                                View Profile
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Custom Alert Message placeholder for copying -->
+                    <div id="copy-alert" class="hidden text-center py-2 px-4 bg-indigo-950 border border-indigo-800 text-indigo-300 rounded-lg text-xs font-mono animate-pulse">
+                        Email address copied to clipboard!
+                    </div>
+                </div>
+            </section>
+
+        </main>
     </div>
-    <div class="two-col">
-      <div class="list-card fade-in">
-        <h3>Certifications</h3>
-        <ul>
-          <li>Oracle Java Fundamentals</li>
-          <li>Oracle Database Programming with SQL</li>
-          <li>Oracle Database Design</li>
-          <li>Hedera Hashgraph Developer</li>
-        </ul>
-      </div>
-      <div class="list-card fade-in">
-        <h3>Achievements</h3>
-        <ul>
-          <li>Smart India Hackathon Finalist</li>
-          <li>Multiple Oracle Certifications</li>
-          <li>AI/ML Internship Experience</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container contact-wrap">
-    <div class="section-head fade-in">
-      <span class="section-num">06 · Contact</span>
-      <h2 class="section-title">Get In Touch</h2>
-    </div>
-    <p class="fade-in">Open to opportunities, collaborations, and interesting conversations about AI, ML, and software development.</p>
-    <div class="contact-icons fade-in">
-      <a class="icon-btn" href="mailto:23r11a67b4@gcet.edu.in" aria-label="Email" title="Email">
-        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5l9 6 9-6M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg>
-      </a>
-      <a class="icon-btn" href="https://github.com/hasini158" target="_blank" aria-label="GitHub" title="GitHub">
-        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-      </a>
-      <a class="icon-btn" href="https://www.linkedin.com/in/hasini-gottimukula-04a91a316" target="_blank" aria-label="LinkedIn" title="LinkedIn">
-        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v4H4V4zm0 6h4v10H4V10zm7 0h4v1.5S12.5 10 15 10c3 0 4 2 4 5v5h-4v-5c0-1.2-.5-2-1.6-2S12 13.8 12 15v5h-4V10z"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Initialize Lucide Icons
+            lucide.createIcons();
 
-<footer>
-  <p>© 2026 Gottimukula Hasini. Built using HTML, CSS, and JavaScript.</p>
-</footer>
+            // Dynamic Scrollspy Navigation Indicators
+            const sections = document.querySelectorAll("section");
+            const navLinks = document.querySelectorAll("nav a");
 
-<script>
-  // Mobile nav toggle
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+            window.addEventListener("scroll", () => {
+                let currentSectionId = "";
+                sections.forEach((section) => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 180) {
+                        currentSectionId = section.getAttribute("id");
+                    }
+                });
 
-  // Fade-in on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-</script>
+                navLinks.forEach((link) => {
+                    const dot = link.querySelector(".nav-dot");
+                    const text = link.querySelector(".nav-text");
+                    
+                    if (link.getAttribute("href") === `#${currentSectionId}`) {
+                        dot.classList.add("active-nav-dot");
+                        text.classList.add("active-nav-text");
+                    } else {
+                        dot.classList.remove("active-nav-dot");
+                        text.classList.remove("active-nav-text");
+                    }
+                });
+            });
 
+            // Smooth typing effect simulation for the Left Header Tagline
+            const taglineText = "Computer Science Student // AI/ML Developer";
+            const typingSpeed = 70;
+            let charIndex = 0;
+            const textTarget = document.getElementById("typing-text");
+
+            function typeWriter() {
+                if (charIndex < taglineText.length) {
+                    textTarget.textContent += taglineText.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeWriter, typingSpeed);
+                }
+            }
+
+            // Fire typewriter simulation sequence
+            setTimeout(typeWriter, 500);
+
+            // Copy to Clipboard Action
+            const copyBtn = document.getElementById("copy-email-btn");
+            const copyAlert = document.getElementById("copy-alert");
+            if (copyBtn) {
+                copyBtn.addEventListener("click", function() {
+                    const emailText = "23r11a67b4@gcet.edu.in";
+                    const tempInput = document.createElement("input");
+                    tempInput.value = emailText;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(tempInput);
+
+                    // Show success feedback
+                    copyAlert.classList.remove("hidden");
+                    setTimeout(() => {
+                        copyAlert.classList.add("hidden");
+                    }, 3000);
+                });
+            }
+        });
+    </script>
 </body>
 </html>
